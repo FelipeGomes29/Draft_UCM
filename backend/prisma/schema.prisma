@@ -1,0 +1,254 @@
+// Draft: schema Prisma (PostgreSQL / Supabase)
+// A partida roda em memória; o banco guarda catálogo, resultado final e dados de produto.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooler do Supabase (porta 6543, ?pgbouncer=true)
+  directUrl = env("DIRECT_URL")   // conexão direta (porta 5432), usada nas migrations
+}
+
+// ---------- Enums ----------
+
+enum Tier {
+  LENDARIO
+  EPICO
+  RARO
+  COMUM
+}
+
+enum PlayerRole {
+  FRENTE
+  TANQUE
+  MENTE
+  SUPORTE
+}
+
+enum RoomStatus {
+  LOBBY
+  AUCTION
+  MATCH
+  FINISHED
+  ABANDONED
+}
+
+enum MatchSide {
+  HOME
+  AWAY
+}
+
+enum ProductType {
+  COSMETIC
+  SUBSCRIPTION
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+// ---------- Catálogo ----------
+
+model Pack {
+  id      Int      @id @default(autoincrement())
+  name    String   @unique
+  active  Boolean  @default(true)
+  players Player[]
+  dailyChallenges DailyChallenge[]
+
+  @@map("packs")
+}
+
+model Player {
+  id       Int        @id // mantém o id do players.json no seed
+  packId   Int        @map("pack_id")
+  name     String
+  category String // heróis, vilões, aliados
+  role     PlayerRole
+  atq      Int
+  def      Int
+  intel    Int        @map("int") // "int" é nome reservado em muitos contextos
+  vel      Int
+  ovr      Int
+  tier     Tier
+  imageUrl String?    @map("image_url")
+
+  pack  Pack          @relation(fields: [packId], references: [id])
+  squad RoomSquad[]
+
+  @@index([packId])
+  @@index([packId, tier])
+  @@map("players")
+}
+
+// ---------- Usuários (opcional: só quando houver contas) ----------
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  nickname  String
+  email     String?  @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  members      RoomMember[]
+  orders       Order[]
+  dailyScores  DailyScore[]
+
+  @@map("users")
+}
+
+// ---------- Salas e resultado final ----------
+
+model Room {
+  id         String     @id @default(uuid()) @db.Uuid
+  code       String // 5 caracteres; NÃO é único: o código pode ser reutilizado após a sala acabar
+  hostName   String     @map("host_name")
+  isPublic   Boolean    @default(false) @map("is_public")
+  status     RoomStatus @default(LOBBY)
+  budget     Int        @default(100)
+  slots      Int        @default(5)
+  createdAt  DateTime   @default(now()) @map("created_at")
+  finishedAt DateTime?  @map("finished_at")
+
+  members RoomMember[]
+  squad   RoomSquad[]
+  matches Match[]
+
+  @@index([code])
+  @@index([status, isPublic])
+  @@map("rooms")
+}
+
+model RoomMember {
+  id           String  @id @default(uuid()) @db.Uuid
+  roomId       String  @map("room_id") @db.Uuid
+  userId       String? @map("user_id") @db.Uuid
+  nickname     String
+  isBot        Boolean @default(false) @map("is_bot")
+  budgetLeft   Int     @map("budget_left")
+  points       Int     @default(0)
+  wins         Int     @default(0)
+  draws        Int     @default(0)
+  losses       Int     @default(0)
+  goalsFor     Int     @default(0) @map("goals_for")
+  goalsAgainst Int     @default(0) @map("goals_against")
+  position     Int? // classificação final
+
+  room  Room        @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  squad RoomSquad[]
+
+  homeMatches Match[] @relation("MatchHome")
+  awayMatches Match[] @relation("MatchAway")
+
+  @@index([roomId])
+  @@index([userId])
+  @@map("room_members")
+}
+
+model RoomSquad {
+  roomId    String @map("room_id") @db.Uuid
+  memberId  String @map("member_id") @db.Uuid
+  playerId  Int    @map("player_id")
+  pricePaid Int    @map("price_paid") // 0 quando for vaga preenchida com carta que ninguém quis
+
+  room   Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  member RoomMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  player Player     @relation(fields: [playerId], references: [id])
+
+  // Garante no banco a regra: personagem não se repete na sala
+  @@id([roomId, playerId])
+  @@index([roomId, memberId])
+  @@map("room_squad")
+}
+
+model Match {
+  id           String @id @default(uuid()) @db.Uuid
+  roomId       String @map("room_id") @db.Uuid
+  round        Int
+  homeMemberId String @map("home_member_id") @db.Uuid
+  awayMemberId String @map("away_member_id") @db.Uuid
+  homeGoals    Int    @map("home_goals")
+  awayGoals    Int    @map("away_goals")
+
+  room   Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  home   RoomMember @relation("MatchHome", fields: [homeMemberId], references: [id], onDelete: Cascade)
+  away   RoomMember @relation("MatchAway", fields: [awayMemberId], references: [id], onDelete: Cascade)
+  events MatchEvent[]
+
+  @@index([roomId])
+  @@map("matches")
+}
+
+model MatchEvent {
+  id      String    @id @default(uuid()) @db.Uuid
+  matchId String    @map("match_id") @db.Uuid
+  minute  Int
+  side    MatchSide
+  isGoal  Boolean   @default(false) @map("is_goal")
+  text    String
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, minute])
+  @@map("match_events")
+}
+
+// ---------- Loja ----------
+
+model Product {
+  id         String      @id @default(uuid()) @db.Uuid
+  sku        String      @unique
+  name       String
+  priceCents Int         @map("price_cents")
+  type       ProductType
+
+  orders Order[]
+
+  @@map("products")
+}
+
+model Order {
+  id          String      @id @default(uuid()) @db.Uuid
+  userId      String      @map("user_id") @db.Uuid
+  productId   String      @map("product_id") @db.Uuid
+  status      OrderStatus @default(PENDING)
+  providerRef String?     @unique @map("provider_ref") // id do pagamento no Mercado Pago/Stripe
+  createdAt   DateTime    @default(now()) @map("created_at")
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([userId])
+  @@map("orders")
+}
+
+// ---------- Desafio diário ----------
+
+model DailyChallenge {
+  date   DateTime @id @db.Date
+  packId Int      @map("pack_id")
+  seed   String
+
+  pack   Pack         @relation(fields: [packId], references: [id])
+  scores DailyScore[]
+
+  @@map("daily_challenges")
+}
+
+model DailyScore {
+  date   DateTime @db.Date
+  userId String   @map("user_id") @db.Uuid
+  score  Int
+
+  challenge DailyChallenge @relation(fields: [date], references: [date], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([date, userId])
+  @@index([date, score(sort: Desc)])
+  @@map("daily_scores")
+}
