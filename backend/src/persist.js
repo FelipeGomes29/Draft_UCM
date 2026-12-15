@@ -1,5 +1,5 @@
-const { randomUUID } = require('crypto');
-const { prisma, dbEnabled } = require('./db.cjs');
+import { randomUUID } from 'node:crypto';
+import { prisma, dbEnabled } from './db.js';
 
 /**
  * Converte a sala (objeto real de rooms.js, não o snapshot) no formato gravável.
@@ -50,7 +50,7 @@ function buildResult(room, config) {
 }
 
 /** Grava o resultado final. Nunca lança: falha de banco não pode derrubar a partida. */
-async function saveRoomResult(room, config) {
+export async function saveRoomResult(room, config) {
   if (!dbEnabled) return null;
   try {
     const r = buildResult(room, config);
@@ -101,5 +101,3 @@ async function saveRoomResult(room, config) {
     return null;
   }
 }
-
-module.exports = { saveRoomResult, buildResult };

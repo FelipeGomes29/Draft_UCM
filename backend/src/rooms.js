@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { config } from './config.js';
 import { PLAYERS, LIST } from './data.js';
 import { simulate } from './sim.js';
-import { saveRoomResult } from './persist.cjs';
+import { saveRoomResult } from './persist.js';
 
 const rooms = new Map();     // código -> sala
 const sessions = new Map();  // token -> { code, memberId }
