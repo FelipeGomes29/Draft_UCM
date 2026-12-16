@@ -25,7 +25,9 @@ export default function Auction() {
   const next = lot.currentBid ? lot.currentBid + 1 : 1;
   const free = config.slots - me.squad.length;
   const maxBid = me.budget - Math.max(0, free - 1); // guarda R$ 1 por vaga restante
-  const blocked = free <= 0 || lot.leaderId === room.you;
+  const [passedLot, setPassedLot] = useState(0); // lote em que o técnico decidiu não disputar
+  const passed = passedLot === lot.id;
+  const blocked = free <= 0 || lot.leaderId === room.you || passed;
   const raise = (extra) => bid(lot.id, next + extra);
   return (
     <section className="stack">
@@ -44,7 +46,12 @@ export default function Auction() {
             {[2, 5].map((x) => (
               <button key={x} disabled={blocked || next + x > maxBid} onClick={() => raise(x)}>+{x}</button>
             ))}
+            <button disabled={blocked || maxBid < next} onClick={() => bid(lot.id, maxBid)}>Máximo R$ {Math.max(0, maxBid)}</button>
+            <button disabled={free <= 0 || lot.leaderId === room.you} onClick={() => setPassedLot(passed ? 0 : lot.id)}>
+              {passed ? 'Voltar ao lote' : 'Passar este lote'}
+            </button>
           </div>
+          {passed && <p className="muted">Você passou neste lote. Os botões de lance voltam no próximo.</p>}
           {lot.leaderId === room.you && <p className="muted">Você está na frente.</p>}
           {free <= 0 && <p className="muted">Seu elenco está completo.</p>}
           {error && <p role="alert" className="err">{error}</p>}
@@ -54,7 +61,7 @@ export default function Auction() {
           <h3>Técnicos</h3>
           <ul className="list">
             {room.members.map((m) => (
-              <li key={m.id} className="row between"><span>{m.name}{m.id === room.you && ' (você)'}</span><span className="muted">R$ {m.budget} · {m.squad.length}/{config.slots}</span></li>
+              <li key={m.id} className="row between"><span>{m.name}{m.id === room.you && ' (você)'}{m.bot && ' · bot'}</span><span className="muted">R$ {m.budget} · {m.squad.length}/{config.slots}</span></li>
             ))}
           </ul>
         </div>

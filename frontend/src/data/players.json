@@ -8,22 +8,20 @@
   "defesa": 85,
   "int": 99,
   "vel": 80,
-  "ovr": 90,
-  "tier": "Lendário",
-  "lance_min": 9
+  "ovr": 89,
+  "tier": "Lendário"
  },
  {
   "id": 2,
   "nome": "Capitão América",
   "categoria": "Herói",
   "funcao": "Frente",
-  "atq": 85,
+  "atq": 90,
   "defesa": 88,
-  "int": 82,
-  "vel": 72,
-  "ovr": 82,
-  "tier": "Épico",
-  "lance_min": 7
+  "int": 85,
+  "vel": 85,
+  "ovr": 88,
+  "tier": "Épico"
  },
  {
   "id": 3,
@@ -32,11 +30,10 @@
   "funcao": "Tanque",
   "atq": 97,
   "defesa": 93,
-  "int": 70,
+  "int": 75,
   "vel": 85,
   "ovr": 88,
-  "tier": "Épico",
-  "lance_min": 8
+  "tier": "Épico"
  },
  {
   "id": 4,
@@ -46,10 +43,9 @@
   "atq": 97,
   "defesa": 98,
   "int": 60,
-  "vel": 65,
-  "ovr": 84,
-  "tier": "Épico",
-  "lance_min": 7
+  "vel": 75,
+  "ovr": 88,
+  "tier": "Épico"
  },
  {
   "id": 5,
@@ -61,8 +57,7 @@
   "int": 85,
   "vel": 88,
   "ovr": 80,
-  "tier": "Épico",
-  "lance_min": 6
+  "tier": "Épico"
  },
  {
   "id": 6,
@@ -70,12 +65,11 @@
   "categoria": "Herói",
   "funcao": "Frente",
   "atq": 78,
-  "defesa": 55,
-  "int": 75,
+  "defesa": 65,
+  "int": 80,
   "vel": 70,
-  "ovr": 71,
-  "tier": "Raro",
-  "lance_min": 4
+  "ovr": 80,
+  "tier": "Raro"
  },
  {
   "id": 7,
@@ -86,9 +80,8 @@
   "defesa": 88,
   "int": 88,
   "vel": 90,
-  "ovr": 89,
-  "tier": "Épico",
-  "lance_min": 9
+  "ovr": 88,
+  "tier": "Épico"
  },
  {
   "id": 8,
@@ -96,12 +89,11 @@
   "categoria": "Herói",
   "funcao": "Frente",
   "atq": 85,
-  "defesa": 78,
+  "defesa": 80,
   "int": 88,
   "vel": 95,
-  "ovr": 86,
-  "tier": "Épico",
-  "lance_min": 8
+  "ovr": 88,
+  "tier": "Épico"
  },
  {
   "id": 9,
@@ -113,8 +105,7 @@
   "int": 96,
   "vel": 75,
   "ovr": 89,
-  "tier": "Épico",
-  "lance_min": 9
+  "tier": "Épico"
  },
  {
   "id": 10,
@@ -122,12 +113,11 @@
   "categoria": "Herói",
   "funcao": "Mente",
   "atq": 99,
-  "defesa": 85,
-  "int": 80,
+  "defesa": 88,
+  "int": 83,
   "vel": 80,
-  "ovr": 85,
-  "tier": "Épico",
-  "lance_min": 8
+  "ovr": 90,
+  "tier": "Épico"
  },
  {
   "id": 11,
@@ -135,25 +125,23 @@
   "categoria": "Herói",
   "funcao": "Mente",
   "atq": 90,
-  "defesa": 92,
-  "int": 97,
-  "vel": 88,
-  "ovr": 93,
-  "tier": "Lendário",
-  "lance_min": 10
+  "defesa": 90,
+  "int": 95,
+  "vel": 80,
+  "ovr": 87,
+  "tier": "Lendário"
  },
  {
   "id": 12,
   "nome": "Homem-Formiga",
   "categoria": "Herói",
   "funcao": "Suporte",
-  "atq": 65,
-  "defesa": 60,
-  "int": 72,
-  "vel": 70,
-  "ovr": 67,
-  "tier": "Comum",
-  "lance_min": 3
+  "atq": 80,
+  "defesa": 80,
+  "int": 70,
+  "vel": 75,
+  "ovr": 82,
+  "tier": "Comum"
  },
  {
   "id": 13,
@@ -164,22 +152,20 @@
   "defesa": 65,
   "int": 75,
   "vel": 85,
-  "ovr": 75,
-  "tier": "Raro",
-  "lance_min": 5
+  "ovr": 78,
+  "tier": "Raro"
  },
  {
   "id": 14,
   "nome": "Capitã Marvel",
   "categoria": "Herói",
   "funcao": "Tanque",
-  "atq": 99,
-  "defesa": 97,
+  "atq": 95,
+  "defesa": 95,
   "int": 75,
-  "vel": 98,
-  "ovr": 93,
-  "tier": "Lendário",
-  "lance_min": 10
+  "vel": 96,
+  "ovr": 91,
+  "tier": "Lendário"
  },
  {
   "id": 15,
@@ -187,25 +173,23 @@
   "categoria": "Herói",
   "funcao": "Frente",
   "atq": 78,
-  "defesa": 68,
+  "defesa": 73,
   "int": 78,
   "vel": 88,
-  "ovr": 78,
-  "tier": "Raro",
-  "lance_min": 6
+  "ovr": 80,
+  "tier": "Raro"
  },
  {
   "id": 16,
   "nome": "Soldado Invernal",
   "categoria": "Herói",
   "funcao": "Frente",
-  "atq": 84,
-  "defesa": 78,
-  "int": 72,
-  "vel": 78,
-  "ovr": 79,
-  "tier": "Raro",
-  "lance_min": 6
+  "atq": 85,
+  "defesa": 80,
+  "int": 75,
+  "vel": 82,
+  "ovr": 82,
+  "tier": "Raro"
  },
  {
   "id": 17,
@@ -215,10 +199,9 @@
   "atq": 80,
   "defesa": 82,
   "int": 78,
-  "vel": 72,
-  "ovr": 79,
-  "tier": "Raro",
-  "lance_min": 6
+  "vel": 75,
+  "ovr": 81,
+  "tier": "Raro"
  },
  {
   "id": 18,
@@ -229,9 +212,8 @@
   "defesa": 75,
   "int": 88,
   "vel": 65,
-  "ovr": 77,
-  "tier": "Raro",
-  "lance_min": 6
+  "ovr": 80,
+  "tier": "Raro"
  },
  {
   "id": 19,
@@ -242,9 +224,8 @@
   "defesa": 60,
   "int": 85,
   "vel": 60,
-  "ovr": 65,
-  "tier": "Comum",
-  "lance_min": 3
+  "ovr": 70,
+  "tier": "Comum"
  },
  {
   "id": 20,
@@ -256,19 +237,18 @@
   "int": 75,
   "vel": 82,
   "ovr": 81,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 21,
   "nome": "Star-Lord",
   "categoria": "Herói",
   "funcao": "Frente",
-  "atq": 75,
-  "defesa": 62,
+  "atq": 80,
+  "defesa": 72,
   "int": 78,
   "vel": 75,
-  "ovr": 73,
+  "ovr": 80,
   "tier": "Raro",
   "lance_min": 5
  },
@@ -282,8 +262,7 @@
   "int": 78,
   "vel": 88,
   "ovr": 83,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 23,
@@ -292,50 +271,46 @@
   "funcao": "Tanque",
   "atq": 82,
   "defesa": 85,
-  "int": 45,
+  "int": 50,
   "vel": 65,
-  "ovr": 72,
-  "tier": "Raro",
-  "lance_min": 4
+  "ovr": 79,
+  "tier": "Raro"
  },
  {
   "id": 24,
   "nome": "Rocket",
   "categoria": "Herói",
   "funcao": "Mente",
-  "atq": 78,
+  "atq": 88,
   "defesa": 62,
   "int": 92,
-  "vel": 75,
+  "vel": 85,
   "ovr": 80,
-  "tier": "Épico",
-  "lance_min": 6
+  "tier": "Épico"
  },
  {
   "id": 25,
   "nome": "Groot",
   "categoria": "Herói",
   "funcao": "Tanque",
-  "atq": 85,
-  "defesa": 88,
+  "atq": 90,
+  "defesa": 90,
   "int": 50,
   "vel": 60,
-  "ovr": 74,
-  "tier": "Raro",
-  "lance_min": 5
+  "ovr": 82,
+  "tier": "Raro"
  },
  {
   "id": 26,
   "nome": "Mantis",
   "categoria": "Herói",
   "funcao": "Suporte",
-  "atq": 65,
+  "atq": 85,
   "defesa": 55,
   "int": 85,
   "vel": 70,
-  "ovr": 69,
-  "tier": "Raro",
-  "lance_min": 4
+  "ovr": 80,
+  "tier": "Raro"
  },
  {
   "id": 27,
@@ -347,8 +322,7 @@
   "int": 75,
   "vel": 80,
   "ovr": 79,
-  "tier": "Raro",
-  "lance_min": 6
+  "tier": "Raro"
  },
  {
   "id": 28,
@@ -360,8 +334,7 @@
   "int": 75,
   "vel": 80,
   "ovr": 75,
-  "tier": "Raro",
-  "lance_min": 5
+  "tier": "Raro"
  },
  {
   "id": 29,
@@ -372,9 +345,8 @@
   "defesa": 50,
   "int": 60,
   "vel": 60,
-  "ovr": 56,
-  "tier": "Comum",
-  "lance_min": 1
+  "ovr": 60,
+  "tier": "Comum"
  },
  {
   "id": 30,
@@ -385,9 +357,8 @@
   "defesa": 80,
   "int": 75,
   "vel": 82,
-  "ovr": 83,
-  "tier": "Épico",
-  "lance_min": 7
+  "ovr": 80,
+  "tier": "Épico"
  },
  {
   "id": 31,
@@ -398,9 +369,8 @@
   "defesa": 78,
   "int": 60,
   "vel": 50,
-  "ovr": 68,
-  "tier": "Raro",
-  "lance_min": 3
+  "ovr": 72,
+  "tier": "Raro"
  },
  {
   "id": 32,
@@ -412,8 +382,7 @@
   "int": 82,
   "vel": 70,
   "ovr": 78,
-  "tier": "Raro",
-  "lance_min": 6
+  "tier": "Raro"
  },
  {
   "id": 33,
@@ -425,8 +394,7 @@
   "int": 99,
   "vel": 70,
   "ovr": 92,
-  "tier": "Lendário",
-  "lance_min": 9
+  "tier": "Lendário"
  },
  {
   "id": 34,
@@ -438,21 +406,19 @@
   "int": 92,
   "vel": 60,
   "ovr": 77,
-  "tier": "Raro",
-  "lance_min": 6
+  "tier": "Raro"
  },
  {
   "id": 35,
   "nome": "Hela",
   "categoria": "Vilão",
   "funcao": "Frente",
-  "atq": 97,
+  "atq": 95,
   "defesa": 95,
   "int": 88,
   "vel": 85,
-  "ovr": 92,
-  "tier": "Lendário",
-  "lance_min": 9
+  "ovr": 90,
+  "tier": "Lendário"
  },
  {
   "id": 36,
@@ -464,8 +430,7 @@
   "int": 70,
   "vel": 78,
   "ovr": 76,
-  "tier": "Raro",
-  "lance_min": 5
+  "tier": "Raro"
  },
  {
   "id": 37,
@@ -477,8 +442,7 @@
   "int": 50,
   "vel": 45,
   "ovr": 64,
-  "tier": "Comum",
-  "lance_min": 2
+  "tier": "Comum"
  },
  {
   "id": 38,
@@ -490,8 +454,7 @@
   "int": 96,
   "vel": 85,
   "ovr": 83,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 39,
@@ -503,8 +466,7 @@
   "int": 78,
   "vel": 80,
   "ovr": 75,
-  "tier": "Raro",
-  "lance_min": 5
+  "tier": "Raro"
  },
  {
   "id": 40,
@@ -516,21 +478,19 @@
   "int": 65,
   "vel": 70,
   "ovr": 81,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 41,
   "nome": "Killmonger",
   "categoria": "Vilão",
   "funcao": "Frente",
-  "atq": 90,
+  "atq": 88,
   "defesa": 82,
   "int": 88,
-  "vel": 85,
-  "ovr": 87,
-  "tier": "Épico",
-  "lance_min": 8
+  "vel": 88,
+  "ovr": 86,
+  "tier": "Épico"
  },
  {
   "id": 42,
@@ -542,21 +502,19 @@
   "int": 85,
   "vel": 40,
   "ovr": 56,
-  "tier": "Comum",
-  "lance_min": 1
+  "tier": "Comum"
  },
  {
   "id": 43,
   "nome": "Namor",
   "categoria": "Herói",
   "funcao": "Frente",
-  "atq": 95,
-  "defesa": 92,
+  "atq": 90,
+  "defesa": 88,
   "int": 80,
-  "vel": 98,
-  "ovr": 92,
-  "tier": "Lendário",
-  "lance_min": 9
+  "vel": 95,
+  "ovr": 87,
+  "tier": "Lendário"
  },
  {
   "id": 44,
@@ -567,9 +525,8 @@
   "defesa": 78,
   "int": 93,
   "vel": 75,
-  "ovr": 82,
-  "tier": "Épico",
-  "lance_min": 7
+  "ovr": 80,
+  "tier": "Épico"
  },
  {
   "id": 45,
@@ -836,13 +793,12 @@
   "nome": "Loki",
   "categoria": "Herói",
   "funcao": "Mente",
-  "atq": 85,
-  "defesa": 78,
+  "atq": 90,
+  "defesa": 90,
   "int": 97,
   "vel": 85,
-  "ovr": 88,
-  "tier": "Épico",
-  "lance_min": 8
+  "ovr": 94,
+  "tier": "Lendário"
  },
  {
   "id": 66,
@@ -854,8 +810,7 @@
   "int": 85,
   "vel": 82,
   "ovr": 82,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 67,
@@ -867,8 +822,7 @@
   "int": 85,
   "vel": 55,
   "ovr": 60,
-  "tier": "Comum",
-  "lance_min": 1
+  "tier": "Comum"
  },
  {
   "id": 68,
@@ -880,8 +834,7 @@
   "int": 88,
   "vel": 78,
   "ovr": 77,
-  "tier": "Raro",
-  "lance_min": 6
+  "tier": "Raro"
  },
  {
   "id": 69,
@@ -892,9 +845,8 @@
   "defesa": 95,
   "int": 99,
   "vel": 80,
-  "ovr": 94,
-  "tier": "Lendário",
-  "lance_min": 10
+  "ovr": 90,
+  "tier": "Lendário"
  },
  {
   "id": 70,
@@ -905,7 +857,7 @@
   "defesa": 85,
   "int": 95,
   "vel": 75,
-  "ovr": 88,
+  "ovr": 90,
   "tier": "Épico",
   "lance_min": 8
  },
@@ -919,8 +871,7 @@
   "int": 88,
   "vel": 40,
   "ovr": 45,
-  "tier": "Comum",
-  "lance_min": 1
+  "tier": "Comum"
  },
  {
   "id": 72,
@@ -932,8 +883,7 @@
   "int": 85,
   "vel": 75,
   "ovr": 84,
-  "tier": "Épico",
-  "lance_min": 7
+  "tier": "Épico"
  },
  {
   "id": 73,
@@ -945,8 +895,7 @@
   "int": 55,
   "vel": 68,
   "ovr": 78,
-  "tier": "Raro",
-  "lance_min": 6
+  "tier": "Raro"
  },
  {
   "id": 74,

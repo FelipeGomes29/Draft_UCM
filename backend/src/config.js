@@ -6,6 +6,7 @@ export const config = {
   budget: n('BUDGET', 100),
   slots: n('SLOTS', 5),          // personagens por equipe (todos jogam)
   minMembers: 2,
+  deckFactor: n('DECK_FACTOR', 2), // lotes = técnicos × vagas × este fator (mais opções para passar)
   maxMembers: n('MAX_MEMBERS', 8),
   lotMs: n('LOT_MS', 10000),     // duração de cada lote
   snipeMs: n('SNIPE_MS', 3000),  // lance nos últimos segundos estende até este tempo

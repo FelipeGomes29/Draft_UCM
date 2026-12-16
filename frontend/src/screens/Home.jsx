@@ -34,12 +34,12 @@ export default function Home() {
     [range, 'técnicos por sala'],
   ];
   const faq = [
-    ['O que é o Draft?', `É um jogo de leilão online e grátis. Cada técnico entra com R$ ${budget} e os personagens vão a leilão um por um, ao vivo: quem dá o maior lance leva. Quando o elenco fecha, uma disputa simulada decide quem montou o melhor time.`],
+    ['O que é o Draft?', `É um jogo de leilão online e grátis. Cada técnico entra com R$ ${budget} e os personagens vão a leilão um por um, ao vivo: quem dá o maior lance leva. Quando o elenco fecha, as equipes se enfrentam em batalhas simuladas e decidem quem montou o melhor time.`],
     ['Quantas pessoas podem jogar?', `De ${range} técnicos por sala. Quem cria a sala escolhe se ela fica aberta na lista ou só por link.`],
     ['Preciso baixar algo ou criar conta?', 'Não. Funciona no navegador do celular ou do computador. Escolha um apelido e entre.'],
     ['Quais personagens estão no leilão?', 'Nesta versão de teste, 200 personagens do UCM. Cada um aparece uma única vez por sala, e vagas que sobrarem são preenchidas com os que ninguém quis.'],
     ['E se eu ficar sem créditos?', 'Você continua na sala, só não dá mais lances. O servidor sempre guarda R$ 1 por vaga que falta, então ninguém fica travado.'],
-    ['Como a disputa é decidida?', 'Os 5 personagens de cada técnico entram em campo e as equipes se enfrentam, todos contra todos. O resultado sai dos atributos dos personagens (ataque, defesa, inteligência e velocidade) com um pouco de sorte. Vitória vale 3 pontos e empate vale 1.'],
+    ['Como a disputa é decidida?', 'Cada confronto tem 5 duelos, um personagem de cada equipe por vez. Cada duelo é decidido pelos atributos (ataque, defesa, inteligência e velocidade) e por um pouco de sorte: o mais forte tem mais chance, mas não ganha sempre. Quem vencer mais duelos leva o confronto (3 pontos), e as equipes se enfrentam todas contra todas.'],
   ];
 
   return (
@@ -48,7 +48,7 @@ export default function Home() {
         <div className="stack">
           <h1 className="hero">Leilão de personagens para jogar com a galera</h1>
           <p>O Draft é um jogo de leilão online, grátis e sem cadastro. Cada técnico começa com R$ {budget} e os personagens vão a leilão um por um, ao vivo, com {seconds} segundos no relógio. Quem dá o maior lance leva.</p>
-          <p className="muted">Fechou o elenco, começa a disputa: partidas simuladas pelos atributos dos personagens e uma taça para quem gastou melhor. Funciona no celular e no computador. Crie a sala, mande o link no grupo e comece.</p>
+          <p className="muted">Fechou o elenco, começa a disputa: batalhas simuladas pelos atributos dos personagens e uma taça para quem gastou melhor. Funciona no celular e no computador. Crie a sala, mande o link no grupo e comece.</p>
         </div>
         <div className="panel stack">
           <h3>Entrar no jogo</h3>
@@ -114,7 +114,7 @@ export default function Home() {
         <ol className="steps">
           <li className="panel"><h3>Crie ou entre numa sala</h3><p>Escolha um apelido, crie a sala e mande o link para os amigos, ou entre numa sala aberta.</p></li>
           <li className="panel"><h3>Dispute os personagens</h3><p>Um personagem por vez, com {seconds} segundos no relógio. O maior lance leva e ninguém compra o mesmo personagem duas vezes.</p></li>
-          <li className="panel"><h3>Acompanhe a disputa</h3><p>Com o elenco fechado, as equipes se enfrentam em partidas simuladas ao vivo. Quem somar mais pontos leva a taça.</p></li>
+          <li className="panel"><h3>Acompanhe a disputa</h3><p>Com o elenco fechado, as equipes se enfrentam em batalhas de 5 duelos, ao vivo. Quem somar mais pontos leva a taça.</p></li>
         </ol>
       </section>
 

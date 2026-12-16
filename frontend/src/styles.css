@@ -4,7 +4,6 @@
    Os nomes das classes são os mesmos de antes, então o JSX não muda.
    ========================================================================== */
 
-
 /* 1. Tokens
    -------------------------------------------------------------------------- */
 :root {
@@ -595,4 +594,86 @@ label.check {
     animation: none !important;
     transition: none !important;
   }
+}
+
+
+/* 10. Ajustes do MVP (forças, sair da partida, resultado)
+   -------------------------------------------------------------------------- */
+.bar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tools {
+  gap: 8px;
+}
+
+button.ghost {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.bought {
+  display: grid;
+  gap: 6px;
+  width: 170px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.bought .paid {
+  color: var(--color-bid);
+  font-size: 20px;
+}
+
+
+/* 11. Tema claro, arte dos personagens e barra de progresso
+   -------------------------------------------------------------------------- */
+:root[data-theme='light'] {
+  --color-bg: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-border: #d3dae5;
+  --color-text: #151a22;
+  --color-muted: #566170;
+  --color-bid: #e0431f;
+
+  --tier-legendary: #b97a06;
+  --tier-epic: #6d4fd8;
+  --tier-rare: #0c8f82;
+  --tier-common: #5b6878;
+}
+
+:root[data-theme='light'] button.bid {
+  color: #ffffff;
+}
+
+.card .art {
+  height: 150px;
+}
+
+.card .art img {
+  object-position: top;
+}
+
+/* Carta pequena (elenco e resultado): mostra a arte em tamanho reduzido */
+.card.sm .art {
+  display: grid;
+  height: 72px;
+  font-size: 28px;
+}
+
+.progress {
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.progress b {
+  display: block;
+  height: 100%;
+  background: var(--color-bid);
+  transition: width 0.25s linear;
 }
