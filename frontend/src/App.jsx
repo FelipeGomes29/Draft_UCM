@@ -5,6 +5,7 @@ import Lobby from './screens/Lobby';
 import Auction from './screens/Auction';
 import Match from './screens/Match';
 import Results from './screens/Results';
+import CookieConsent from './components/CookieConsent';
 
 const SCREENS = { lobby: Lobby, auction: Auction, match: Match, results: Results };
 
@@ -30,6 +31,7 @@ export default function App() {
         </div>
       </header>
       <main className="wrap"><Screen /></main>
+      <CookieConsent />
     </>
   );
 }

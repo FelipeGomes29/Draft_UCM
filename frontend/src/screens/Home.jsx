@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../lib/store';
+import PrivacyPolicy from '../components/PrivacyPolicy';
 
 const MODES = [
   { id: 'classico', title: 'Leilão clássico', status: 'Disponível', text: 'Cada técnico entra com o mesmo orçamento e disputa personagens ao vivo. Fechou o elenco, a disputa decide quem leva a taça.' },
@@ -13,6 +14,7 @@ export default function Home() {
   const [code, setCode] = useState(new URLSearchParams(location.search).get('sala') || '');
   const [isPublic, setIsPublic] = useState(false);
   const [mode, setMode] = useState('classico');
+  const [showPrivacy, setShowPrivacy] = useState(false);
   const nickOk = nick.trim().length >= 2;
   const ok = nickOk && connected;
   const enter = (c) => { localStorage.setItem('nick', nick.trim()); join(c, nick.trim()); };
@@ -46,7 +48,7 @@ export default function Home() {
     <div className="home">
       <section className="intro">
         <div className="stack">
-          <h1 className="hero">Leilão de personagens para jogar com a galera</h1>
+          <h1 className="hero">Leilão de personagens do UCM, monte a melhor equipe</h1>
           <p>O Draft é um jogo de leilão online, grátis e sem cadastro. Cada técnico começa com R$ {budget} e os personagens vão a leilão um por um, ao vivo, com {seconds} segundos no relógio. Quem dá o maior lance leva.</p>
           <p className="muted">Fechou o elenco, começa a disputa: batalhas simuladas pelos atributos dos personagens e uma taça para quem gastou melhor. Funciona no celular e no computador. Crie a sala, mande o link no grupo e comece.</p>
         </div>
@@ -127,7 +129,12 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="foot">Projeto independente em fase de teste. Os personagens do UCM são usados só no protótipo e pertencem aos seus donos, sem vínculo com a Marvel ou a Disney.</footer>
+      <footer className="foot">
+        Projeto independente em fase de teste. Os personagens do UCM são usados só no protótipo e pertencem aos seus donos, sem vínculo com a Marvel ou a Disney.
+        {' · '}
+        <button type="button" className="ghost" onClick={() => setShowPrivacy(true)}>Política de privacidade</button>
+      </footer>
+      {showPrivacy && <PrivacyPolicy onClose={() => setShowPrivacy(false)} />}
     </div>
   );
 }

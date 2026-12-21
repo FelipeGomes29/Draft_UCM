@@ -1,16 +1,15 @@
 import { createServer } from 'node:http';
+import express from 'express';
 import { Server } from 'socket.io';
 import { config } from './config.js';
 import * as R from './rooms.js';
+import { createApi } from './api.js';
 
-const http = createServer((req, res) => {
-  if (req.url === '/health') {
-    res.writeHead(200, { 'content-type': 'application/json' });
-    return res.end('{"ok":true}');
-  }
-  res.writeHead(404);
-  res.end();
-});
+// Express cuida do HTTP "normal" (helmet, CORS, rate-limit, /health, /api/*);
+// o Socket.IO é montado em cima do mesmo servidor HTTP para o tempo real.
+const app = express();
+createApi(app, { clientOrigin: config.origin });
+const http = createServer(app);
 const io = new Server(http, { cors: { origin: config.origin }, maxHttpBufferSize: 1e4 });
 R.setTransport({
   state: (id, snap) => io.to(id).emit('room:state', snap),

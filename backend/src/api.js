@@ -5,11 +5,11 @@
  *   /api/historico?limit=20&cursor=<id>          (só salas abertas/públicas)
  *   /api/historico/:id                           (detalhe de uma partida, por UUID)
  */
-const express = require('express');
-const helmet = require('helmet');
-const cors = require('cors');
-const { rateLimit } = require('express-rate-limit');
-const { prisma, dbEnabled } = require('./db.cjs');
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import { rateLimit } from 'express-rate-limit';
+import { prisma, dbEnabled } from './db.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const clampInt = (v, def, min, max) => {
@@ -28,7 +28,7 @@ async function cached(key, ttlMs, fn) {
   return val;
 }
 
-function createApi(app, { clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173' } = {}) {
+export function createApi(app, { clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173' } = {}) {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors({ origin: clientOrigin, methods: ['GET'] }));
@@ -152,5 +152,3 @@ function createApi(app, { clientOrigin = process.env.CLIENT_ORIGIN || 'http://lo
   });
   return app;
 }
-
-module.exports = { createApi };
