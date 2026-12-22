@@ -3,15 +3,23 @@ import { useGame } from '../lib/store';
 import { PLAYERS } from '../data/players';
 import Standings from '../components/Standings';
 import Card from '../components/Card';
+import { shareResultImage } from '../lib/shareCard';
 
 export default function Results() {
-  const { room, leave } = useGame();
-  const [shared, setShared] = useState(false);
+  const { room, leave, showStats } = useGame();
+  const [status, setStatus] = useState('');
   const champ = room.standings[0];
   const text = `${champ.name} foi campeão da sala ${room.code} no Draft com ${champ.points} pontos.`;
   const share = async () => {
-    if (navigator.share) await navigator.share({ text, url: location.origin }).catch(() => {});
-    else { await navigator.clipboard.writeText(`${text} ${location.origin}`); setShared(true); }
+    setStatus('busy');
+    try {
+      const r = await shareResultImage(room, showStats);
+      setStatus(r === 'downloaded' ? 'downloaded' : '');
+    } catch {
+      if (navigator.share) await navigator.share({ text, url: location.origin }).catch(() => {});
+      else { await navigator.clipboard.writeText(`${text} ${location.origin}`); setStatus('copied'); return; }
+      setStatus('');
+    }
   };
   const byId = new Map(room.members.map((m) => [m.id, m]));
   return (
@@ -40,7 +48,7 @@ export default function Results() {
         );
       })}
       <div className="row">
-        <button className="bid" onClick={share}>{shared ? 'Texto copiado' : 'Compartilhar resultado'}</button>
+        <button className="bid" onClick={share} disabled={status === 'busy'}>{{ busy: 'Gerando imagem…', downloaded: 'Imagem baixada', copied: 'Texto copiado' }[status] ?? 'Compartilhar resultado'}</button>
         <button onClick={leave}>Jogar de novo</button>
       </div>
     </section>
